@@ -1,0 +1,9 @@
+%chk=CB_631g.chk
+%nproc=192
+%mem=100GB
+# opt freq M062x/6-31g geom=connectivity
+
+CB m062x/6-31G Opt/Freq
+
+0 1
+ 

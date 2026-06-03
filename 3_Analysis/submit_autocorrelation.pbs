@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -l select=1:ncpus=92:mpiprocs=1   
+#PBS -l walltime=11:45:00
+#PBS -A Project
+#PBS -o /BEST4F/SALT_Autocorrelation/F2.1.3_Water/Out.OUT
+#PBS -e /BEST4F/SALT_Autocorrelation/F2.1.3_Water/Error.ERR
+#PBS -q standard
+#PBS -N python
+#PBS -V
+
+module purge
+module load python
+source /mdanalysis_env/bin/activate 
+
+# --- Navigate to your working directory ---
+cd $PBS_O_WORKDIR
+
+# --- Define file paths ---
+PRMTOP_FILE="/BEST4F/SALT_Autocorrelation/F2.1.3_Water/CBT.BDO.DEG.GAS.F2.1.3.Water.prmtop"
+TRAJ_FILE="/BEST4F/SALT_Autocorrelation/F2.1.3_Water/mdcrd.nc"
+OUT_DIR="/BEST4F/SALT_Autocorrelation/F2.1.3_Water/7_A"
+
+echo "Starting MDAnalysis script..."
+
+# --- Run the Python script ---
+# It will automatically use the 16 cores requested from the scheduler
+python Total_MDAnalysis_Autocorrelation_HPC.py -p $PRMTOP_FILE \
+                       -t $TRAJ_FILE \
+                       -o $OUT_DIR \
+                       -res CBT \
+                       -dt 10.0 \
+                       -cc 7.0 \
+                       -ca 7.0 \
+                       -ctw 7.0 \
+                       --cores 92  # Pass the number of allocated cores to the script
+
+echo "Script finished."
+
+deactivate

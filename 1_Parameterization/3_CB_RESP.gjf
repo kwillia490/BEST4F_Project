@@ -1,0 +1,9 @@
+%chk=CB.RESP.chk
+%nproc=192
+%mem=100GB
+#p mp2/6-311g(d,p) pop=mk iop(6/33=2,6/41=10,6/42=17) scf=tight prop=FitCharge
+
+CB MP2/6-311G(d,p) RESP FitCharge
+
+0 1
+ 
