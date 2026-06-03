@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -l select=1:ncpus=92:mpiprocs=1   
 #PBS -l walltime=11:45:00
-#PBS -A ERDCV00898FAE
+#PBS -A Project
 #PBS -o /BEST4F/Saltwater/502W/Analysis/Bash_GRID_VIS_Total.OUT
 #PBS -e /BEST4F/Saltwater/502W/Analysis/Bash_GRID_VIS_Total.ERR
 #PBS -q standard
@@ -9,9 +9,9 @@
 #PBS -V
 
 module purge
-module load gcc/12.2.1
-module load nvidia/cuda/cuda-12.4
-module load openmpi/5.0.7
+module load gcc
+module load nvidia
+module load openmpi
 
 cd /BEST4F/Saltwater/502W/Analysis
 
