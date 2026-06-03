@@ -1,0 +1,15 @@
+Open cpptraj and load your topology:
+bash
+
+cpptraj -p your_system.prmtop
+
+Run the resinfo command filtered by the ion name (e.g., Cl-):
+cpptraj
+
+resinfo :CL
+
+This will output a list of residue numbers (#Res), name, and atom ranges for all chloride ions.
+To see all ions at once:
+cpptraj
+
+resinfo :CL,NA,CBT
